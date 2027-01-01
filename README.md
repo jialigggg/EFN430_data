@@ -1,10 +1,11 @@
 # EFN430 Financial Analytics and Coding: Data
 
-This repository contains the two datasets used in EFN430 at Queensland University of Technology.
+This repository contains the three datasets used in EFN430 at Queensland University of Technology.
 
 | Data | Files | One row is | Used in |
 |---|---|---|---|
 | **Stocks** | `year2020.txt` to `year2024.txt` | one stock on one trading day | Assignments 1 and 2 |
+| **Market index** | `sp500.txt` | the S&P 500 index on one trading day | Lectures, Assignments 1 and 2 |
 | **Houses** | `ames_clean.txt` | one house that was sold | Lectures and tutorials |
 
 > For students enrolled in EFN430 only. Please do not share or repost the data.
@@ -46,7 +47,36 @@ stocks = pd.concat([pd.read_csv(f, sep='\t', parse_dates=['date']) for f in file
 stocks.head()
 ```
 
-## 2. House data
+## 2. Market index
+
+The S&P 500 Total Return index on every trading day from January 1997 to December 2026. The columns are separated by tabs. We use this index as **the market**, for example to estimate beta.
+
+### Variables
+
+| Variable | Meaning | Unit |
+|---|---|---|
+| `date` | Trading day | YYYY-MM-DD |
+| `level` | Closing level of the S&P 500 Total Return index (dividends included) | index points |
+
+### Good to know
+
+- **The return of the market** is the percentage change of `level` from one trading day to the next.
+- The lectures use all 30 years. The assignments use 2020 to 2024.
+
+Source: Yahoo Finance, symbol `^SP500TR`.
+
+### Read the data in Python
+
+```python
+import pandas as pd
+
+url = 'https://raw.githubusercontent.com/jialigggg/EFN430_data/main/'
+sp500 = pd.read_csv(url + 'sp500.txt', sep='\t', parse_dates=['date'], index_col='date')
+market = sp500['level'].pct_change()      # daily return of the market
+market.tail()
+```
+
+## 3. House data
 
 2,925 houses sold in Ames, Iowa (USA) between 2006 and 2010. The columns are separated by tabs.
 
