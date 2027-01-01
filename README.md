@@ -40,7 +40,8 @@ Source: calculated from CRSP data, accessed through WRDS.
 ```python
 import pandas as pd
 
-files = [f'year{y}.txt' for y in range(2020, 2025)]
+url = 'https://raw.githubusercontent.com/jialigggg/EFN430_data/main/'
+files = [url + f'year{y}.txt' for y in range(2020, 2025)]
 stocks = pd.concat([pd.read_csv(f, sep='\t', parse_dates=['date']) for f in files])
 stocks.head()
 ```
@@ -74,6 +75,7 @@ Source: De Cock, D. (2011). Ames, Iowa: Alternative to the Boston Housing Data a
 ```python
 import pandas as pd
 
-homes = pd.read_csv('ames_clean.txt', sep='\t')
+url = 'https://raw.githubusercontent.com/jialigggg/EFN430_data/main/'
+homes = pd.read_csv(url + 'ames_clean.txt', sep='\t')
 homes.head()
 ```
