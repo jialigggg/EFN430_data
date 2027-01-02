@@ -20,7 +20,7 @@ Daily data of the 500 largest US stocks, 2020 to 2024. There is one file per yea
 |---|---|---|
 | `ticker` | The stock, for example `AAPL` for Apple | text |
 | `date` | Trading day | YYYY-MM-DD |
-| `price` | Closing price, adjusted for stock splits but not for dividends | US$ |
+| `price` | Closing price, adjusted for stock splits | US$ |
 | `marketcap` | Market value of the stock: price × number of shares on that day | US$ million |
 | `return` | Daily return, including dividends | 0.01 = 1% |
 | `turnover` | Shares traded on that day ÷ all shares of the stock | 0.01 = 1% |
@@ -30,7 +30,7 @@ Daily data of the 500 largest US stocks, 2020 to 2024. There is one file per yea
 - **Which stocks?** For each year, we take the 500 US common stocks with the largest market value on the last trading day of the year before. These stocks stay in the file for the whole year. ETFs, real estate investment trusts (REITs) and companies registered outside the US are not included.
 - **The list changes every year.** A stock can be in the 2022 file but not in the 2021 file.
 - **Some stocks stop during a year**, for example because the company was bought. So there are 500 stocks at the start of each year, and slightly fewer at the end.
-- **Use `return` for all returns.** Do not calculate returns from `price`, because `price` does not include dividends.
+- **Use `return` for all stock returns**, also when you calculate beta.
 - **One stock, one ticker.** If a company changed its ticker, we use the latest one in all years. For example, Facebook is `META` in every file.
 - **Tickers with a number.** `BF`, `BRK`, `CZR` and `UHAL` each stand for two different stocks. Here a number is added to the ticker, so that you can tell them apart.
 
